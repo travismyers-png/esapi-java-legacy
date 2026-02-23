@@ -135,7 +135,7 @@
         <version.spotbugs>4.9.3</version.spotbugs>
         <version.spotbugs.maven>4.9.3.1</version.spotbugs.maven>
         <version.surefire>3.5.3</version.surefire>
-        <project.java.target>1.8</project.java.target>
+        <project.java.target>21</project.java.target>
             <!-- TODO: Be sure to update. Should be date of previous official release -->
             <!-- Exact date in the form 'yyyy-dd-yy 00:00:00' should be used. You can find the previous release date -->
             <!-- in the previous release notes file under the 'documentation/' directory. -->
@@ -572,22 +572,28 @@
                           <requireJavaVersion>
                             <version>${project.java.target}</version>
                             <message>
-                                ESAPI 2.x now uses the JDK1.8 for its baseline. Please make sure that your
-                                JAVA_HOME environment variable is pointed to a JDK1.8 or later distribution.
+                                ESAPI now requires JDK 21 as its baseline. Please make sure that your
+                                JAVA_HOME environment variable is pointed to a JDK 21 or later distribution.
                             </message>
                           </requireJavaVersion>
                           <enforceBytecodeVersion>
                             <maxJdkVersion>${project.java.target}</maxJdkVersion>
                             <ignoreOptionals>true</ignoreOptionals>
-                            <ignoredScopes/><!--  'test' scopes not ignored so we can actually test on Java 8. -->
-                            <message>Dependencies shouldn't require Java 9+</message>
+                            <ignoredScopes/><!--  'test' scopes not ignored so we can actually test on Java 21. -->
+                            <message>Dependencies shouldn't require Java 22+</message>
                           </enforceBytecodeVersion>
                         </rules>
                         <fail>true</fail>
                       </configuration>
                     </execution>
+                    <!--
+                      NOTE: The org.codehaus.mojo.signature artifacts currently only provide Java 8 (java18)
+                      signatures and earlier. There is no Java 21 signature artifact available.
+
+                      This execution is temporarily disabled for the Java 21 baseline upgrade.
+
                     <execution>
-                      <id>check-java8API-signatures</id>
+                      <id>check-java21API-signatures</id>
                       <phase>compile</phase>
                       <goals><goal>enforce</goal></goals>
                       <configuration>
@@ -595,14 +601,15 @@
                           <checkSignatureRule implementation="org.codehaus.mojo.animal_sniffer.enforcer.CheckSignatureRule">
                             <signature>
                               <groupId>org.codehaus.mojo.signature</groupId>
-                              <!-- Check against Java 8 API -->
-                              <artifactId>java18</artifactId>
+                              <!-- Check against Java 21 API -->
+                              <artifactId>java21</artifactId>
                               <version>1.0</version>
                             </signature>
                           </checkSignatureRule>
                         </rules>
                       </configuration>
                     </execution>
+                    -->
                 </executions>
             </plugin>
 
@@ -644,7 +651,7 @@
                 <artifactId>maven-javadoc-plugin</artifactId>
                 <version>3.11.2</version>
                <configuration>
-                 <source>8</source>
+                 <source>21</source>
                  <doclint>none</doclint>    <!-- none, missing, simple, or all -->
                </configuration>
                <!-- generate esapi-VERSION.javadoc.jar -->
@@ -803,7 +810,7 @@
                 <artifactId>maven-javadoc-plugin</artifactId>
                 <configuration>
                     <doclint>none</doclint>
-                    <source>8</source>
+                    <source>21</source>
                     <failOnError>true</failOnError>
                     <failOnWarnings>true</failOnWarnings>
                 </configuration>
