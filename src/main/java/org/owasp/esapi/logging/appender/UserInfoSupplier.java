@@ -32,7 +32,7 @@ public class UserInfoSupplier   implements Supplier<String>
     /** Whether to log the user info from this instance. */
     private boolean logUserInfo = true;
 
-    // @Override    -- Uncomment when we switch to Java 8 as minimal baseline.
+    @Override
     public String get() {
         // log user information - username:session@ipaddr
         User user = ESAPI.authenticator().getCurrentUser();

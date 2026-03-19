@@ -353,13 +353,14 @@ public class CryptoHelper {
     @Deprecated
     public static boolean arrayCompare(byte[] b1, byte[] b2) {
         // Note: See GitHub issue #246 and #554.
-        // If we make Java 8 the minimal ESAPI baseline before we remove this
-        // method, we can at least remove these next 6 lines. (Issue 554.)
+        // Java 8 has been the minimal baseline since ESAPI 2.4.0.0 and Java 17
+        // since this release. The null checks below could be removed per Issue 554,
+        // but are kept for safety.
         if ( b1 == null && b2 == null ) {   // Must test this first!
-            return true;    // Prevent NPE; compatibility with Java 8 and later.
+            return true;    // Prevent NPE; compatibility with Java 8+.
         }
         if ( b1 == null || b2 == null ) {
-            return false;    // Prevent NPE; compatibility with Java 8 and later.
+            return false;    // Prevent NPE; compatibility with Java 8+.
         }
         return java.security.MessageDigest.isEqual(b1, b2);
     }

@@ -48,7 +48,7 @@ public class ClientInfoSupplier implements Supplier<String>
     /** Whether to log the user info from this instance. */
     private boolean logClientInfo = true;
 
-    // @Override    -- Uncomment when we switch to Java 8 as minimal baseline.
+    @Override
     public String get() {
         String clientInfo = "";
 

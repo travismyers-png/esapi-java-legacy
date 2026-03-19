@@ -47,7 +47,7 @@ public class ServerInfoSupplier     implements Supplier<String>
         this.logName = logName;
     }
 
-    // @Override    -- Uncomment when we switch to Java 8 as minimal baseline.
+    @Override
     public String get() {
         // log server, port, app name, module name -- server:80/app/module
         StringBuilder appInfo = new StringBuilder();

@@ -42,10 +42,7 @@ like this:
 
 ### Required Software
 We use Maven for building. Maven 3.6.3 or later is required. You also need
-JDK 8 or later. [Note: If you use JDK 9 or later, there will be multiple
-failures when you try to run 'mvn test' as well as some general warnings.
-See [ESAPI GitHub issue #496](https://github.com/ESAPI/esapi-java-legacy/issues/496) for details. We welcome volunteers to address
-this.]
+JDK 17 or later. [Note: JDK 17 or later is required as of this release.]
 ## Finding Something Interesting to Work on
 
 See the section [Contributing to ESAPI Legacy](https://github.com/ESAPI/esapi-java-legacy/blob/develop/README.md#contributing-to-esapi-legacy)
