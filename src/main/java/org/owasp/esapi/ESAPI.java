@@ -252,8 +252,8 @@ public final class ESAPI {
      * are generally are considered enabled and okay to use unless their Javadoc
      * indicates otherwise.
      * </p><p>
-     * Note that this method is intended primarilly for internal ESAPI use and if we were
-     * using Java Modules (in JDK 9 and later), this method would not be exported.
+     * Note that this method is intended primarily for internal ESAPI use and if we were
+     * using Java Modules (available since JDK 9, and now applicable since our baseline is JDK 17), this method would not be exported.
      * </p><p>
      * For further details, please see the ESAPI GitHub wiki article,
      * <a href="https://github.com/ESAPI/esapi-java-legacy/wiki/Reducing-the-ESAPI-Library's-Attack-Surface">"Reducing the ESAPI Library's Attack Surface"</a>.

@@ -66,7 +66,7 @@ GitHub repository at [https://github.com/ESAPI/esapi-java](https://github.com/ES
 
 **IMPORTANT NOTES:**
 * The default branch for ESAPI legacy is the 'develop' branch (rather than the 'main' (formerly 'master') branch), where future development, bug fixes, etc. are now being done. The 'main' branch is now marked as "protected"; it reflects the latest stable ESAPI release (2.5.3.1 as of this date). Note that this change of making the 'develop' branch the default may affect any pull requests that you were intending to make.
-* Also, the *minimal* baseline Java version to use ESAPI is now Java 8. (This was changed from Java 7 during the 2.4.0.0 release.)
+* Also, the *minimal* baseline Java version to use ESAPI is now Java 17. (This was changed from Java 8 in this release; previously changed from Java 7 during the 2.4.0.0 release.)
 * Support was dropped for Log4J 1 during ESAPI 2.5.0.0 release. If you need it, configure it via SLF4J. See  the
   [2.5.0.0 release notes](https://github.com/ESAPI/esapi-java-legacy/blob/develop/documentation/esapi4java-core-2.5.0.0-release-notes.txt)
 for details.
@@ -97,6 +97,7 @@ link to the specific release notes.
   (at least the beginning portion) for some important notes that likely will affect your use of ESAPI! You have been warned!!!
 * ESAPI 2.3.0.0 is the last release to support Java 7 as the minimal JDK.
   Starting with release 2.4.0.0, Java 8 or later is required.
+* Starting with this release, Java 17 or later is required.
 * Starting with ESAPI 2.5.4.0, if you were using ESAPI's default logger, JUL
   (i.e., you had the property **ESAPI.Logger** set to "org.owasp.esapi.logging.java.JavaLogFactory"),
   then you must remove (or rename) the old ESAPI configuration file **esapi-java-logger.properties**.

@@ -69,7 +69,7 @@ Issue #         GitHub Issue Title
 @@@@ NOTE any special notes here. Probably leave this one, but I would suggest noting additions BEFORE this.
 
 Important JDK Support Announcement
-* ESAPI 2.3.0.0 was the last Java release to support Java 7. ESAPI 2.4.0 requires using Java 8 or later. See the ESAPI 2.4.0.0 release notes (https://github.com/ESAPI/esapi-java-legacy/blob/develop/documentation/esapi4java-core-2.4.0.0-release-notes.txt) for details as to the reason.
+* ESAPI now requires Java 17 or later. (Previously, ESAPI 2.4.0 required Java 8 or later.) See the ESAPI 2.4.0.0 release notes (https://github.com/ESAPI/esapi-java-legacy/blob/develop/documentation/esapi4java-core-2.4.0.0-release-notes.txt) for details as to the reason for the original Java 7 to Java 8 change.
     - This means if your project requires Java 7, you must use ESAPI 2.3.0.0 or earlier.
 
 Important ESAPI Logging Changes

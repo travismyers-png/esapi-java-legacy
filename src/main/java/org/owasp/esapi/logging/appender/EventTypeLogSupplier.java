@@ -41,7 +41,7 @@ public class EventTypeLogSupplier implements Supplier<String>
         this.eventType = eventType == null ? Logger.EVENT_UNSPECIFIED : eventType;
     }
 
-    // @Override    -- Uncomment when we switch to Java 8 as minimal baseline.
+    @Override
     public String get() {
         return logEventType ? eventType.toString() : "";
     }

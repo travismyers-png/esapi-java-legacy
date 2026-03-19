@@ -375,7 +375,7 @@ public class HTMLValidationRuleCleanTest {
     }
 
     // This test was a DoS issue (CVE-2022-28366) within a transitive dependency (Neko-HtmlUnit) that AntiSamy uses.
-    // It is fixed only in Neko-HtmlUnit 2.27 and later, but all those releases are only available for Java 8 and later.
+    // It is fixed only in Neko-HtmlUnit 2.27 and later, but all those releases require Java 8 or later (satisfied by our Java 17 baseline).
     //
     // When the input here is called with AntiSamy.scan().getCleanHtml(), AntiSamy throws a ScanException.
     // (For details, see the AntiSamy JUnit test case "testMalformedPIScan" in
